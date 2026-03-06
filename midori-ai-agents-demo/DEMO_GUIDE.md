@@ -197,6 +197,13 @@ python examples/local_setup.py --model gpt-oss-20b --device cpu
 
 **Note:** First run will download the model (several GB). Use `--device cuda` if you have a GPU.
 
+2. **Auto-detect local Ollama models and cloud models:**
+```bash
+uv run python examples/ollama_auto_detect.py
+```
+
+This will automatically query `localhost:11434` to detect installed Ollama models, and combine them with a list of capable cloud models like `qwen3.5:379b-cloud`. You can select any of these models interactively to run through the ReasoningPipeline.
+
 ### What You'll See
 
 - Local model initialization

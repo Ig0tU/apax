@@ -398,6 +398,13 @@ python examples/local_setup.py --model gpt-oss-20b
 
 100% local inference using Hugging Face models.
 
+### Ollama Auto-Detect & Cloud Models
+```bash
+uv run python examples/ollama_auto_detect.py
+```
+
+Detect downloaded local Ollama models and populate a list of capable Ollama Cloud models (like `qwen3.5:379b-cloud`, `llama3.1:405b`, `opus-4.5-gguf`, etc.).
+
 ### Custom Stage
 ```bash
 uv run python examples/custom_stage.py
