@@ -66,19 +66,19 @@ class FinalResponseStage(BaseStage):
         Returns:
             The final synthesized response
         """
-        self._logger.info("Synthesizing final response from all stages")
+        self._logger.rprint("Synthesizing final response from all stages")
 
         synthesis_prompt = self._build_synthesis_prompt(context)
 
-        self._logger.debug(f"Created synthesis prompt: {len(synthesis_prompt)} chars")
+        self._logger.rprint(f"Created synthesis prompt: {len(synthesis_prompt)} chars")
 
-        payload = AgentPayload(prompt=synthesis_prompt, max_tokens=1500, temperature=0.5)
+        payload = AgentPayload(user_message=synthesis_prompt, thinking_blob="", system_context="", user_profile={}, tools_available=[], session_id="test")
 
-        response = await self._agent.execute_with_reasoning(payload)
+        response = await self._agent.invoke(payload)
 
-        self._logger.info(f"Final response generated: {len(response.text)} chars")
+        self._logger.rprint(f"Final response generated: {len(response.response)} chars")
 
-        return response.text
+        return response.response
 
     def _build_synthesis_prompt(self, context: StageContext) -> str:
         """Build the prompt for synthesizing the final response.

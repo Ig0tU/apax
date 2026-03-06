@@ -17,7 +17,7 @@ from midori_ai_agent_base import get_agent
 
 from midori_ai_compactor import ThinkingCompactor
 
-from midori_ai_reranker import RerankerPipeline
+from midori_ai_reranker import DocumentReranker
 
 from midori_ai_agents_demo import PipelineConfig
 from midori_ai_agents_demo import PipelineRequest
@@ -50,7 +50,7 @@ async def main():
 
     print("Creating reranker for result prioritization...")
 
-    reranker = RerankerPipeline()
+    reranker = DocumentReranker()
 
     print("Reranker created successfully")
     print()

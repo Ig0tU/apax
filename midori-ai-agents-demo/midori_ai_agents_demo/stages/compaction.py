@@ -66,27 +66,27 @@ class CompactionStage(BaseStage):
         Returns:
             Compacted and consolidated reasoning output
         """
-        self._logger.info("Starting compaction of reasoning outputs")
+        self._logger.rprint("Starting compaction of reasoning outputs")
 
         outputs = self._extract_reasoning_outputs(context)
 
-        self._logger.debug(f"Extracted {len(outputs)} outputs to compact")
+        self._logger.rprint(f"Extracted {len(outputs)} outputs to compact")
 
         if not outputs:
-            self._logger.warning("No outputs to compact, returning empty result")
+            self._logger.rprint("No outputs to compact, returning empty result")
 
             return "No reasoning outputs available for compaction"
 
         if len(outputs) == 1:
-            self._logger.info("Only one output, no compaction needed")
+            self._logger.rprint("Only one output, no compaction needed")
 
             return outputs[0]
 
-        self._logger.info(f"Compacting {len(outputs)} outputs using ThinkingCompactor")
+        self._logger.rprint(f"Compacting {len(outputs)} outputs using ThinkingCompactor")
 
         compacted = await self._compactor.compact(outputs)
 
-        self._logger.info(f"Compaction complete, reduced {len(outputs)} outputs to consolidated result")
+        self._logger.rprint(f"Compaction complete, reduced {len(outputs)} outputs to consolidated result")
 
         return compacted
 

@@ -94,11 +94,11 @@ class BaseStage(ABC):
             StageResult with output, status, timing, and any errors
         """
         if not self._enabled:
-            self._logger.info(f"Stage {self.stage_type.value} is disabled, skipping")
+            self._logger.rprint(f"Stage {self.stage_type.value} is disabled, skipping")
 
             return StageResult(stage_type=self.stage_type, status=StageStatus.SKIPPED)
 
-        self._logger.info(f"Starting stage: {self.stage_type.value}")
+        self._logger.rprint(f"Starting stage: {self.stage_type.value}")
 
         start_time = time.perf_counter()
 
@@ -107,7 +107,7 @@ class BaseStage(ABC):
 
             duration_ms = (time.perf_counter() - start_time) * 1000
 
-            self._logger.info(f"Stage {self.stage_type.value} completed in {duration_ms:.2f}ms")
+            self._logger.rprint(f"Stage {self.stage_type.value} completed in {duration_ms:.2f}ms")
 
             return StageResult(stage_type=self.stage_type, status=StageStatus.COMPLETED, output=output, duration_ms=duration_ms)
         except Exception as e:
@@ -115,6 +115,6 @@ class BaseStage(ABC):
 
             error_msg = f"Stage {self.stage_type.value} failed: {str(e)}"
 
-            self._logger.error(error_msg)
+            self._logger.rprint(error_msg)
 
             return StageResult(stage_type=self.stage_type, status=StageStatus.FAILED, error=error_msg, duration_ms=duration_ms)

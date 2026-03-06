@@ -21,13 +21,13 @@ def mock_agent():
     """Create a mock agent for testing."""
     agent = AsyncMock()
 
-    agent.execute_with_reasoning = AsyncMock()
+    agent.invoke = AsyncMock()
 
     mock_response = AsyncMock()
 
-    mock_response.text = "Mock response from agent"
+    mock_response.response = "Mock response from agent"
 
-    agent.execute_with_reasoning.return_value = mock_response
+    agent.invoke.return_value = mock_response
 
     return agent
 
@@ -75,7 +75,7 @@ async def test_preprocessing_stage(mock_agent, sample_context):
 
     assert result.status.value == "completed"
     assert result.output is not None
-    assert mock_agent.execute_with_reasoning.called
+    assert mock_agent.invoke.called
 
 
 @pytest.mark.asyncio
@@ -86,7 +86,7 @@ async def test_preprocessing_stage_disabled(mock_agent, sample_context):
     result = await stage.execute(sample_context)
 
     assert result.status.value == "skipped"
-    assert not mock_agent.execute_with_reasoning.called
+    assert not mock_agent.invoke.called
 
 
 @pytest.mark.asyncio
@@ -100,7 +100,7 @@ async def test_working_awareness_stage(mock_agent, sample_context):
 
     assert result.status.value == "completed"
     assert result.output is not None
-    assert mock_agent.execute_with_reasoning.call_count == 2
+    assert mock_agent.invoke.call_count == 2
 
 
 @pytest.mark.asyncio
@@ -138,4 +138,4 @@ async def test_final_response_stage(mock_agent, sample_context):
 
     assert result.status.value == "completed"
     assert result.output is not None
-    assert mock_agent.execute_with_reasoning.called
+    assert mock_agent.invoke.called

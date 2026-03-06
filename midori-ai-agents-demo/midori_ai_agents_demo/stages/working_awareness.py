@@ -71,13 +71,13 @@ class WorkingAwarenessStage(BaseStage):
         Returns:
             Combined output from all reasoning perspectives
         """
-        self._logger.info(f"Generating {self._num_perspectives} reasoning perspectives in parallel")
+        self._logger.rprint(f"Generating {self._num_perspectives} reasoning perspectives in parallel")
 
         preprocessed_input = self._get_preprocessed_input(context)
 
         perspective_prompts = self._generate_perspective_prompts(preprocessed_input)
 
-        self._logger.debug(f"Created {len(perspective_prompts)} perspective prompts")
+        self._logger.rprint(f"Created {len(perspective_prompts)} perspective prompts")
 
         perspective_tasks = [self._reason_from_perspective(prompt, i) for i, prompt in enumerate(perspective_prompts)]
 
@@ -88,12 +88,12 @@ class WorkingAwarenessStage(BaseStage):
         errors = [r for r in results if isinstance(r, Exception)]
 
         if errors:
-            self._logger.warning(f"Some perspectives failed: {len(errors)} errors")
+            self._logger.rprint(f"Some perspectives failed: {len(errors)} errors")
 
         if not valid_results:
             raise RuntimeError("All reasoning perspectives failed")
 
-        self._logger.info(f"Successfully generated {len(valid_results)} perspectives")
+        self._logger.rprint(f"Successfully generated {len(valid_results)} perspectives")
 
         combined_output = self._combine_perspectives(valid_results)
 
@@ -147,15 +147,15 @@ class WorkingAwarenessStage(BaseStage):
         Raises:
             Exception: If reasoning fails
         """
-        self._logger.debug(f"Starting perspective {perspective_index}")
+        self._logger.rprint(f"Starting perspective {perspective_index}")
 
-        payload = AgentPayload(prompt=prompt, max_tokens=1000, temperature=0.7)
+        payload = AgentPayload(user_message=prompt, thinking_blob="", system_context="", user_profile={}, tools_available=[], session_id="test")
 
-        response = await self._agent.execute_with_reasoning(payload)
+        response = await self._agent.invoke(payload)
 
-        self._logger.debug(f"Perspective {perspective_index} complete: {len(response.text)} chars")
+        self._logger.rprint(f"Perspective {perspective_index} complete: {len(response.response)} chars")
 
-        return response.text
+        return response.response
 
     def _combine_perspectives(self, perspectives: List[str]) -> str:
         """Combine multiple reasoning perspectives into a unified output.
