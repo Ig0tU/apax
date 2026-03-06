@@ -66,19 +66,19 @@ class PreprocessingStage(BaseStage):
         Returns:
             Preprocessed and validated input text
         """
-        self._logger.info("Preprocessing input with agent protocol")
+        self._logger.rprint("Preprocessing input with agent protocol")
 
         prompt = self._build_preprocessing_prompt(context)
 
-        payload = AgentPayload(prompt=prompt, max_tokens=500, temperature=0.3)
+        payload = AgentPayload(user_message=prompt, thinking_blob="", system_context="", user_profile={}, tools_available=[], session_id="test")
 
-        self._logger.debug(f"Sending preprocessing request: {prompt[:100]}...")
+        self._logger.rprint(f"Sending preprocessing request: {prompt[:100]}...")
 
-        response = await self._agent.execute_with_reasoning(payload)
+        response = await self._agent.invoke(payload)
 
-        self._logger.info(f"Preprocessing complete, result length: {len(response.text)}")
+        self._logger.rprint(f"Preprocessing complete, result length: {len(response.response)}")
 
-        return response.text
+        return response.response
 
     def _build_preprocessing_prompt(self, context: StageContext) -> str:
         """Build the preprocessing prompt.

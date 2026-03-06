@@ -13,7 +13,7 @@ from typing import Optional
 from midori_ai_agent_base import MidoriAiAgentProtocol
 from midori_ai_compactor import ThinkingCompactor
 from midori_ai_logger import MidoriAiLogger
-from midori_ai_reranker import RerankerPipeline
+from midori_ai_reranker import DocumentReranker
 
 from .caching import CacheProtocol
 from .caching import MemoryCache
@@ -60,14 +60,14 @@ class ReasoningPipeline:
     testing, monitoring, and hardening.
     """
 
-    def __init__(self, agent: MidoriAiAgentProtocol, config: Optional[PipelineConfig] = None, compactor: Optional[ThinkingCompactor] = None, reranker: Optional[RerankerPipeline] = None, cache: Optional[CacheProtocol] = None, logger: Optional[MidoriAiLogger] = None):
+    def __init__(self, agent: MidoriAiAgentProtocol, config: Optional[PipelineConfig] = None, compactor: Optional[ThinkingCompactor] = None, reranker: Optional[DocumentReranker] = None, cache: Optional[CacheProtocol] = None, logger: Optional[MidoriAiLogger] = None):
         """Initialize the reasoning pipeline.
         
         Args:
             agent: The primary agent for reasoning tasks
             config: Optional pipeline configuration (uses defaults if not provided)
             compactor: Optional ThinkingCompactor instance (creates one if not provided)
-            reranker: Optional RerankerPipeline instance (creates one if not provided)
+            reranker: Optional DocumentReranker instance (creates one if not provided)
             cache: Optional cache implementation (uses MemoryCache if not provided)
             logger: Optional logger instance (creates one if not provided)
         """
@@ -77,7 +77,7 @@ class ReasoningPipeline:
         self._cache = cache or MemoryCache()
         self._metrics = MetricsCollector() if self._config.enable_metrics else None
         self._compactor = compactor or ThinkingCompactor(agent=agent)
-        self._reranker = reranker or RerankerPipeline()
+        self._reranker = reranker or DocumentReranker()
         self._logger.rprint("Initialized ReasoningPipeline with configuration")
 
         self._stages = self._create_stages()

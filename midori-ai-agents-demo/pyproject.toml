@@ -26,7 +26,7 @@ midori-ai-agent-huggingface = { git = "https://github.com/Midori-AI-OSS/agents-p
 midori-ai-context-bridge = { git = "https://github.com/Midori-AI-OSS/agents-packages", subdirectory = "midori-ai-context-bridge" }
 midori-ai-compactor = { git = "https://github.com/Midori-AI-OSS/agents-packages", subdirectory = "midori-ai-compactor" }
 midori-ai-vector-manager = { git = "https://github.com/Midori-AI-OSS/agents-packages", subdirectory = "midori-ai-vector-manager" }
-midori-ai-reranker = { git = "https://github.com/Midori-AI-OSS/agents-packages", subdirectory = "midori-ai-reranker" }
+midori-ai-reranker = { path = "../midori-ai-reranker", editable = true }
 
 [dependency-groups]
 dev = [
